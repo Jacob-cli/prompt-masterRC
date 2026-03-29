@@ -1,0 +1,34 @@
+{
+  "name": "zarma-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "^18",
+    "react-dom": "^18",
+    "openai": "^4.47.1",
+    "@anthropic-ai/sdk": "^0.21.1",
+    "@google/generative-ai": "^0.15.0",
+    "replicate": "^0.31.1",
+    "lucide-react": "^0.383.0",
+    "framer-motion": "^11.2.10",
+    "react-dropzone": "^14.2.3",
+    "react-hot-toast": "^2.4.1",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@types/uuid": "^10",
+    "typescript": "^5",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.5"
+  }
+}

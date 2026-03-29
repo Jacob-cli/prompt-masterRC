@@ -1,0 +1,254 @@
+.root {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 16px;
+  height: 100%;
+  min-height: 0;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.dropzone {
+  min-height: 200px;
+  border: 1.5px dashed var(--border2);
+  border-radius: var(--radius2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--bg2);
+}
+.dropzone:hover, .dragging { border-color: var(--accent); background: var(--accent-glow); }
+
+.dropIcon { font-size: 32px; color: var(--border2); transition: color 0.15s; }
+.dropzone:hover .dropIcon, .dragging .dropIcon { color: var(--accent); }
+.dropText { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-align: center; color: var(--text2); }
+.dropSub { font-size: 10px; font-weight: 400; color: var(--text3); }
+
+.thumbWrap {
+  position: relative;
+  border-radius: var(--radius2);
+  overflow: hidden;
+  background: var(--bg2);
+  min-height: 160px;
+}
+.thumb { width: 100%; height: 160px; object-fit: contain; display: block; }
+.clearBtn {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: rgba(0,0,0,0.7);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(4px);
+}
+
+.group {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  overflow: hidden;
+}
+
+.groupLabel {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text3);
+  padding: 8px 12px 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.taskBtn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.12s;
+  width: 100%;
+}
+.taskBtn:last-child { border-bottom: none; }
+.taskBtn:hover { background: var(--bg3); }
+.taskBtn.active { background: var(--accent-dim); }
+
+.taskLabel { font-size: 12px; font-weight: 600; color: var(--text); }
+.taskBtn.active .taskLabel { color: var(--accent); }
+.taskDesc { font-size: 10px; color: var(--text3); }
+
+.scaleRow { display: flex; gap: 0; }
+.scaleBtn {
+  flex: 1;
+  padding: 10px;
+  background: none;
+  border: none;
+  border-right: 1px solid var(--border);
+  color: var(--text2);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.scaleBtn:last-child { border-right: none; }
+.scaleBtn:hover { background: var(--bg3); color: var(--text); }
+.scaleBtn.active { background: var(--accent-dim); color: var(--accent); }
+
+.qualityGrid { display: grid; grid-template-columns: 1fr 1fr; }
+.qualBtn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  text-align: left;
+  background: none;
+  border: none;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-family: inherit;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  transition: all 0.12s;
+}
+.qualBtn:nth-child(2n) { border-right: none; }
+.qualBtn:nth-child(3), .qualBtn:nth-child(4) { border-bottom: none; }
+.qualBtn:hover { background: var(--bg3); color: var(--text); }
+.qualBtn.active { background: var(--accent-dim); color: var(--accent); }
+.qualDesc { font-size: 10px; font-weight: 400; color: var(--text3); }
+
+.enhanceBtn {
+  background: var(--accent);
+  color: #000;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 12px;
+  border-radius: var(--radius);
+  transition: opacity 0.15s;
+}
+.enhanceBtn:hover:not(:disabled) { opacity: 0.9; }
+.enhanceBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Right */
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.previewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text3);
+}
+
+.cmpBtn, .dlBtn {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text2);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  transition: all 0.15s;
+}
+.cmpBtn.active, .cmpBtn:hover { border-color: var(--accent); color: var(--accent); }
+.dlBtn:hover { border-color: var(--success); color: var(--success); }
+
+.error {
+  background: rgba(248,113,113,0.08);
+  border: 1px solid rgba(248,113,113,0.3);
+  border-radius: var(--radius);
+  color: var(--error);
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.previewArea {
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  background: var(--bg2);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.previewImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.emptyPreview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text3);
+  font-size: 13px;
+  text-align: center;
+}
+.emptyNote { font-size: 11px; color: var(--text3); opacity: 0.6; }
+
+.loadingOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.loadNote { font-size: 11px; color: var(--text3); font-weight: 400; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
